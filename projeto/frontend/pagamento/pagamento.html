@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pagamento PIX</title>
+  <link rel="stylesheet" href="pagamento.css" />
+</head>
+<body>
+  <header>
+    <h1>Pagamento via PIX</h1>
+  </header>
+  <main>
+    <section id="pixContainer">
+      <h2>Escaneie o QR Code com seu banco</h2>
+      <div id="qrCodeArea"></div>
+      <p id="valorPix"></p>
+      <p id="pixPayload"></p>
+      <button id="btnVoltar" onclick="window.location.href='../cardapio/cardapio.html'">Voltar ao Cardápio</button>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2025 Pizzaria</p>
+  </footer>
+  <script src="pagamento.js" defer></script>
+</body>
+</html>

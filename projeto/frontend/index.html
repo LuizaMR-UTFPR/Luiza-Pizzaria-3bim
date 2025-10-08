@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizzaria Freddão</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+    }
+
+    header {
+      background: #b30000;
+      color: #fff;
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 22px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a,
+    nav ul li button {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 16px;
+    }
+
+    nav ul li a:hover,
+    nav ul li button:hover {
+      color: #ffe600;
+    }
+
+    .hero {
+      position: relative;
+      height: 90vh;
+      background: url('bg-pizza.jpg') no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.55);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .hero-content h2 {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .hero-content p {
+      font-size: 18px;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .hero-content .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      margin: 10px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-red {
+      background: #ff0000;
+      color: #fff;
+      border: none;
+    }
+
+    .btn-red:hover {
+      background: #cc0000;
+    }
+
+    .btn-white {
+      background: #fff;
+      color: #333;
+      border: none;
+    }
+
+    .btn-white:hover {
+      background: #ddd;
+    }
+
+    footer {
+      background: #b30000;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Pizzaria do Freddão</h1>
+    <nav>
+      <ul>
+        <li><button class="menucruds" onclick="window.location.href='menu.html'">Menu CRUDs</button></li>
+        <li><a href="cardapio/cardapio.html">Cardápio</a></li>
+        <li><a href="#">Delivery</a></li>
+        <li id="usuario-info"></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h4>Desde 1964</h4>
+      <h2>Pizzaria Freddão</h2>
+      <p>Queremos que você tenha a melhor experiência ao apreciar todo o sabor de uma verdadeira pizza. 
+         Tradição e qualidade que se iniciam desde a escolha minuciosa dos ingredientes.</p>
+      <button class="btn btn-red" onclick="window.location.href='cardapio/cardapio.html'">Peça já a sua!</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Pizzaria Freddão - Todos os direitos reservados</p>
+  </footer>
+<script>
+  // Quando a página carregar
+  window.addEventListener('DOMContentLoaded', () => {
+    const usuarioInfo = document.getElementById('usuario-info');
+    const usuario = JSON.parse(localStorage.getItem('usuario'));
+
+    if (usuario && usuario.nome) {
+      // Mostra o nome do usuário e botão de sair
+      usuarioInfo.innerHTML = `
+        <span>Olá, <strong>${usuario.nome}</strong></span>
+        <button id="logoutBtn" style="
+          background:none;
+          border:none;
+          color:#fff;
+          font-weight:bold;
+          margin-left:10px;
+          cursor:pointer;
+        ">Sair</button>
+      `;
+
+      // Evento de logout
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('usuario');
+        window.location.reload();
+      });
+    } else {
+      // Se não estiver logado, mostra link de login
+      usuarioInfo.innerHTML = `<a href="login/login.html">Login</a>`;
+    }
+  });
+</script>
+</body>
+</html>
